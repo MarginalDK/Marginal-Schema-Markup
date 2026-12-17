@@ -1,5 +1,10 @@
 # Ændringslog
 
+## Ikke udgivet
+
+### Udvikling
+- CI og release-bygget kører nu på vores egne self-hosted GitHub-runners (runnergruppen "Default") i stedet for GitHubs `ubuntu-latest`. Pluginnet er uændret.
+
 ## 1.0.1
 
 ### Sikkerhed

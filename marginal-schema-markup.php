@@ -3,7 +3,7 @@
  * Plugin Name:       Marginal Schema Markup
  * Plugin URI:        https://github.com/MarginalDK/Marginal-Schema-Markup
  * Description:       Tilføjer global og side-specifik JSON-LD schema markup i &lt;head&gt;. Udviklet af Marginal.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Marginal
@@ -31,7 +31,7 @@ if ( defined( 'MARGINAL_SCHEMA_VERSION' ) ) {
 	return;
 }
 
-define( 'MARGINAL_SCHEMA_VERSION', '1.0.1' );
+define( 'MARGINAL_SCHEMA_VERSION', '1.0.2' );
 define( 'MARGINAL_SCHEMA_FILE', __FILE__ );
 define( 'MARGINAL_SCHEMA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MARGINAL_SCHEMA_MIN_PHP', '7.4' );

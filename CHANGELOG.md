@@ -1,9 +1,16 @@
 # Ændringslog
 
-## Ikke udgivet
+## 1.0.2
 
 ### Udvikling
-- CI og release-bygget kører nu på vores egne self-hosted GitHub-runners (runnergruppen "Default") i stedet for GitHubs `ubuntu-latest`. Pluginnet er uændret.
+- CI og release-bygget kører nu på vores egne self-hosted GitHub-runners (runnergruppen "Default") i stedet for GitHubs `ubuntu-latest`.
+- Pull requests fra forks kører ikke længere på vores runners, så fremmed kode ikke kan køre på dem.
+- GitHub Actions er låst til et bestemt commit, og checkout gemmer ikke længere GitHub-tokenet på runneren.
+- `composer.lock` ligger nu i repoet, så CI altid tester med de samme værktøjsversioner. PHPUnit er opdateret til 9.6.39.
+- Dependabot holder nu GitHub Actions og udviklingsværktøjer opdateret.
+
+### Rettelser
+- På servere uden mbstring kan en lang besked i loggen ikke længere klippe æ, ø eller å over. Før kunne det få databasen til at afvise hele loggen.
 
 ## 1.0.1
 

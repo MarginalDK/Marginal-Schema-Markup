@@ -1,0 +1,21 @@
+# Holder GitHub Actions (låst til commit-SHA) og udviklingsværktøjer (composer.lock) opdateret
+# med sikkerhedsrettelser. Dependabot opretter en pull request; CI skal være grøn før merge.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    # Kun inden for de tilladte versioner i composer.json – nye hovedversioner kræver en bevidst beslutning.
+    versioning-strategy: lockfile-only
+    groups:
+      dev-tools:
+        patterns: ["*"]

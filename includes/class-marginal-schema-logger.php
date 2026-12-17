@@ -116,7 +116,9 @@ final class Marginal_Schema_Logger {
 		if ( function_exists( 'mb_substr' ) ) {
 			$message = mb_substr( $message, 0, self::MAX_MESSAGE_LENGTH );
 		} else {
-			$message = substr( $message, 0, self::MAX_MESSAGE_LENGTH );
+			// Uden mbstring: UTF-8-sikker afkortning. substr() kan klippe æ/ø/å over, og så
+			// afviser databasen hele loggen.
+			$message = Marginal_Schema_Json::truncate_utf8( $message, self::MAX_MESSAGE_LENGTH );
 		}
 
 		if ( '' === $message ) {

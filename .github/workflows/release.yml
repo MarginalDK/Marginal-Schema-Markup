@@ -19,11 +19,7 @@ jobs:
   build:
     name: Byg og vedhæft zip
     needs: ci
-    # Self-hosted runner i "Default"-runnergruppen. Runneren skal have
-    # bash, git, grep, sed, zip, unzip og gh (GitHub CLI) installeret.
-    runs-on:
-      group: Default
-      labels: [self-hosted]
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:

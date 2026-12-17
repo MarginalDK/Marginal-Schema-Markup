@@ -1,11 +1,7 @@
 # Kører ved hvert push og pull request – og før hver release (se release.yml).
 #
-# Alle jobs kører på self-hosted runners i "Default"-runnergruppen. Test-jobbet
-# bruger en MySQL-service-container, så runneren skal være Linux med Docker.
-#
-# Sikkerhed: pull requests fra forks køres ikke (fremmed kode på egne runners), actions er
-# låst til et commit-SHA (kommentaren viser versionen), og checkout gemmer ikke GitHub-tokenet
-# i .git/config på runneren.
+# Sikkerhed: actions er låst til et commit-SHA (kommentaren viser versionen), og checkout
+# gemmer ikke GitHub-tokenet i .git/config på runneren.
 name: CI
 
 on:
@@ -19,11 +15,7 @@ permissions:
 jobs:
   lint:
     name: Syntaks (PHP ${{ matrix.php }})
-    # Kode fra pull requests fra forks må aldrig køre på vores egne runners (repoet er offentligt).
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on:
-      group: Default
-      labels: [self-hosted]
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -42,11 +34,7 @@ jobs:
 
   phpcs:
     name: Sikkerhed og kompatibilitet (PHPCS)
-    # Kode fra pull requests fra forks må aldrig køre på vores egne runners (repoet er offentligt).
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on:
-      group: Default
-      labels: [self-hosted]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -62,11 +50,7 @@ jobs:
 
   tests:
     name: Tests (PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }})
-    # Kode fra pull requests fra forks må aldrig køre på vores egne runners (repoet er offentligt).
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on:
-      group: Default
-      labels: [self-hosted]
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
